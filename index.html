@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1025">
+<title>声澜 SONA · 音频转 MP3</title>
+<meta name="description" content="把 QQ 音乐、网易云、酷狗、酷我下载的加密音频一键转成 MP3，全程本地处理。">
+<style>
+:root{--bg:#080b1c;--ink:#f4f6ff;--muted:#a8aecb;--line:#ffffff1f;--accent:#7c8bff;--accent2:#b47bff;--ok:#37d6a8;--warn:#ffcf7a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100dvh;background:
+ radial-gradient(1200px 600px at 15% -10%,#1c2350 0%,transparent 60%),
+ radial-gradient(900px 500px at 90% 0%,#2a1846 0%,transparent 55%),
+ var(--bg);color:var(--ink);
+ font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ -webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,calc(100% - 48px));margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:20px;letter-spacing:.06em}
+.brand .dot{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,#6d79ff,#b47bff);box-shadow:0 8px 24px #6d79ff55;display:grid;place-items:center;font-size:15px;color:#fff}
+.brand small{font-size:11px;letter-spacing:.22em;color:#9aa2c8;font-weight:600}
+nav{display:flex;align-items:center;gap:12px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);
+ background:#ffffff0d;color:#cfd5f5;font-size:13px;backdrop-filter:blur(10px)}
+.pill .led{width:7px;height:7px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px var(--warn)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;cursor:pointer;border-radius:999px;
+ padding:11px 20px;font:inherit;font-weight:600;font-size:14px;color:#fff;background:linear-gradient(120deg,#6d79ff,#a15cff);
+ box-shadow:0 10px 30px #6333f64d,inset 0 1px 0 #ffffff44;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}
+.btn.ghost{background:#ffffff10;border:1px solid var(--line);box-shadow:none;color:#e6e9ff}
+.btn.big{padding:16px 34px;font-size:17px;border-radius:16px}
+main{padding-bottom:70px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:38px 0 14px}
+.hero h1{font-size:clamp(30px,4.4vw,52px);line-height:1.18;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(110deg,#9dc4ff,#a89bff 40%,#e0a2ff 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin-top:16px;font-size:16px;max-width:36em}
+.hero .cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.video{margin-top:10px;border-radius:22px;border:1px solid var(--line);background:#05071a;overflow:hidden;box-shadow:0 30px 80px -30px #000a}
+.video .frame{position:relative;aspect-ratio:16/9;display:grid;place-items:center;background:
+ radial-gradient(600px 300px at 50% 40%,#1a1f4a 0%,#070a1e 70%)}
+.video .frame:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,#ffffff05 0 2px,transparent 2px 8px);opacity:.5}
+.video .hint{position:relative;z-index:1;text-align:center;color:#8f96bd}
+.video .hint b{display:block;font-size:17px;color:#cfd6ff;margin-bottom:6px;letter-spacing:.04em}
+.video .hint span{font-size:13px}
+.play{width:66px;height:66px;border-radius:50%;border:1px solid #ffffff2e;display:grid;place-items:center;margin:0 auto 16px;
+ background:#ffffff0f;backdrop-filter:blur(6px)}
+.play svg{width:24px;height:24px;fill:#dfe4ff;margin-left:3px}
+section.features{padding:52px 0 8px}
+section.features h2{font-size:24px;letter-spacing:.02em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:22px}
+.card{padding:20px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(160deg,#ffffff0f,#ffffff06)}
+.card h3{font-size:15px;margin-bottom:6px}
+.card p{font-size:13.5px;color:var(--muted);line-height:1.7}
+.formats{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{font-size:12px;padding:5px 11px;border-radius:8px;border:1px solid #ffffff1a;background:#ffffff08;color:#c3c9ea}
+.buy{margin-top:56px;border-radius:24px;padding:34px;border:1px solid var(--line);
+ background:linear-gradient(150deg,#ffffff12,#ffffff05);display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.buy h2{font-size:22px}
+.buy p{color:var(--muted);font-size:14px;margin-top:6px}
+footer{padding:38px 0 46px;color:#7c83a8;font-size:13px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:46px}
+@media(max-width:860px){
+ .hero{grid-template-columns:1fr;gap:24px;padding-top:20px}
+ header{flex-wrap:wrap}
+ nav{width:100%;justify-content:space-between}
+ .pill{font-size:12px;padding:7px 12px}
+ .btn{padding:10px 16px;font-size:13.5px}
+ .buy{padding:24px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div>
+   <div class="brand"><span class="dot">澜</span>声澜 <small>SONA</small></div>
+   <div class="pill" style="margin-top:12px"><span class="led"></span>暂时只支持 Windows</div>
+  </div>
+  <nav>
+   <a class="btn" href="./Sona-Setup.exe" download>下载 Windows 版</a>
+  </nav>
+ </header>
+
+ <main>
+  <section class="hero">
+   <div>
+    <h1>把加密音乐<br>变成<em>你自己的 MP3</em></h1>
+    <p>QQ 音乐、网易云、酷狗、酷我下载的加密文件，拖进去点一下就好。解码、转码、写入标签全部在本机完成，不上传任何音频。</p>
+    <div class="formats">
+     <span class="tag">mflac / mgg</span><span class="tag">qmc0 / qmcflac</span>
+     <span class="tag">ncm</span><span class="tag">kgm / kgma</span><span class="tag">kwm</span>
+     <span class="tag">flac / wav / m4a / ape</span>
+    </div>
+    <div class="cta">
+     <a class="btn big" href="./Sona-Setup.exe" download>下载 Windows 版</a>
+     <a class="btn big ghost" href="#how">先看看怎么用</a>
+    </div>
+    <p style="font-size:13px;margin-top:14px;color:#7f87ad">Windows 10 / 11 · 需要 WebView2 运行时（系统一般已自带）</p>
+   </div>
+   <div class="video" id="video">
+    <div class="frame">
+     <div class="hint">
+      <div class="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+      <b>宣传视频占位</b>
+      <span>视频文件就位后替换这里</span>
+     </div>
+    </div>
+   </div>
+  </section>
+
+  <section class="features">
+   <h2 id="how">它做什么</h2>
+   <div class="grid">
+    <div class="card"><h3>加密文件直接解</h3><p>识别各家客户端的加密封装，解出原始音频后再转码，不用先找别的工具过一道。</p></div>
+    <div class="card"><h3>批量拖进去</h3><p>一次最多 100 个文件，队列自动跑，完成后可试听、单独保存或打包成 ZIP。</p></div>
+    <div class="card"><h3>本地处理</h3><p>不联网、不上传、不留服务器副本，转完的文件只在你自己的硬盘上。</p></div>
+    <div class="card"><h3>音质可选</h3><p>128 / 192 / 256 / 320 kbps 四档，采样率 44.1 或 48 kHz，标签自动带上曲名歌手专辑。</p></div>
+   </div>
+  </section>
+
+  <section class="buy">
+   <div>
+    <h2>需要卡密才能使用</h2>
+    <p>软件启动时输入卡密激活，首次激活开始计时，同一张卡绑定一台电脑。</p>
+   </div>
+   <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn big" href="./Sona-Setup.exe" download>下载 Windows 版</a>
+    <a class="btn big ghost" href="#how">怎么获取卡密</a>
+   </div>
+  </section>
+ </main>
+
+ <footer>
+  <span>声澜 SONA · 本地音频转换</span>
+  <span>仅支持 Windows · 文件不上传</span>
+ </footer>
+</div>
+</body>
+</html>
